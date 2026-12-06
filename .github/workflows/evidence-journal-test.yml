@@ -25,5 +25,5 @@ jobs:
       - name: Run journal_test
         run: |
           export PATH="/root/.cargo/bin:$PATH"
-          git log -1 --format='head=%H'
+          echo "head=$GITHUB_SHA"
           cargo test -p curvine-server --test journal_test --jobs 2 -- --test-threads=1
