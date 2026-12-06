@@ -1,0 +1,29 @@
+name: Evidence journal_test
+on:
+  push:
+    branches: [evidence/journal-test-2818]
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+  CARGO_PROFILE_TEST_DEBUG: line-tables-only
+jobs:
+  journal-test:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/curvineio/curvine-tests:rocky9
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Rust toolchain
+        run: |
+          export PATH="/root/.cargo/bin:$PATH"
+          unset RUSTUP_UPDATE_ROOT
+          unset RUSTUP_DIST_SERVER
+          rustup default stable
+          cargo --version
+      - name: Run journal_test
+        run: |
+          export PATH="/root/.cargo/bin:$PATH"
+          git log -1 --format='head=%H'
+          cargo test -p curvine-server --test journal_test --jobs 2 -- --test-threads=1
